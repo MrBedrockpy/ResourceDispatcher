@@ -31,6 +31,7 @@ import java.util.zip.ZipOutputStream;
 public class ResourcePackManager extends Manager<ResourceDispatcher> {
 
     private final Path BUILD_ARCHIVE;
+    private final File packFolder;
     private String resourcePackHash;
     private boolean isBuilt = false;
 
@@ -40,13 +41,14 @@ public class ResourcePackManager extends Manager<ResourceDispatcher> {
     public ResourcePackManager(ResourceDispatcher plugin) {
         super(plugin);
         this.BUILD_ARCHIVE = new File(plugin.getDataFolder(), "pack.zip").toPath();
+        this.packFolder = new File(plugin.getDataFolder(), "pack");
         buildResourcePack();
         startHttpServer();
     }
 
     public boolean buildResourcePack() {
         try {
-            Path sourceFolder = new File(getPlugin().getDataFolder(), "pack").toPath();
+            Path sourceFolder = packFolder.toPath();
             createPackMcMeta();
             try (ZipOutputStream zos = new ZipOutputStream(Files.newOutputStream(BUILD_ARCHIVE))) {
                 Files.walk(sourceFolder)
@@ -159,7 +161,7 @@ public class ResourcePackManager extends Manager<ResourceDispatcher> {
     }
 
     private void createPackMcMeta() throws IOException {
-        Path mcmetaPath = new File(getPlugin().getDataFolder(), "pack.mcmeta").toPath();
+        Path mcmetaPath = new File(packFolder, "pack.mcmeta").toPath();
         if (!Files.exists(mcmetaPath)) {
             String mcmetaContent = "{\n" +
                     "    \"pack\": {\n" +
