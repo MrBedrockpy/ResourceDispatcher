@@ -1,0 +1,4 @@
+name: ResourceDispatcher
+version: '1.0'
+main: ru.mrbedrockpy.resourcedispatcher.ResourceDispatcher
+api-version: '1.19'
